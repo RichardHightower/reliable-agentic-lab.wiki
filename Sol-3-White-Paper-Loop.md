@@ -66,7 +66,8 @@ They do the same job. They do not share code.
 | Write | per-section writer into `sections/<id>.md` | writer per heading into `sections.json`, then `sections/<id>.md` on close |
 | Section judge / ledger | yes, readers | yes, readers (after each accepted write) |
 | Edit pass | once after first green check; Python diffs new specifics | not copied |
-| Hard length | 2000 (`demo`), 4000 (`paper`), 6000 (`whitepaper`) | 2000 on the paper pipeline |
+| Hard length | 2000, every profile | 2000 on the paper pipeline |
+| Outline target | 2000 (`demo`), 4000 (`paper`), 6000 (`whitepaper`) | 2000 |
 | Corpus | `corpus.py` + fixture brain, copied | same files copied, not imported |
 | `--approve` | exit 3, `outline.md`, no stamp | same |
 | `--resume` | re-judge if `outline.json` changed; stamp `approved_by: operator` | same on the lifted outline |
@@ -99,8 +100,8 @@ readable spec; `tests/test_docs.py` fails when it drifts from `roleplan.py`.
 3. **Diagram.** Diagrammer returns source for `kind: diagram`. Python
    renders and runs the fidelity judge. `kind: chart` is logged and skipped.
 4. **Assemble.** Stitch sections. Append the reference list.
-5. **Check.** Deterministic rows. No model votes. Hard `length` is 2000 on
-   every profile floor.
+5. **Check.** Deterministic rows. No model votes. Hard `length` is 2000
+   words, whatever the profile commissioned.
 6. **Review.** Judge scores what a script cannot. It reads the ledger.
 7. **Edit.** Once. Writer rewrites for flow. Python diffs for new
    specifics and reverts any the evidence pack does not contain. Then
@@ -208,7 +209,11 @@ grounded, cited, sourced, images, style, ledger_consistency,
 corpus_marked, gaps_stated, has_body, length. Doctrine is off by default
 and only the E2E lane turns it on.
 
-Length: 2000 words on `demo`, 4000 on `paper`, 6000 on `whitepaper`. The
+Length: one floor of 2000 words, for every profile. `checks.MIN_WORDS` is
+2000 and nothing scales it. A profile sets `word_target_total`, which is what
+the outline commissions: 2000 on `demo`, 4000 on `paper`, 6000 on
+`whitepaper`. Reading those three as floors is what made a 2400-word paper
+look like a failure on `paper`. The
 SDK edit pass runs once after the first green check. `new_claims` diffs
 specifics (arxiv / doi / author-year / percents / …) and reverts any the
 evidence pack does not contain.
