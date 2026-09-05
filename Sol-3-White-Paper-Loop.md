@@ -15,10 +15,14 @@ is the take-home.
 
 On `main` as of 2026-09-03, tip `c34baf7`. Plan: [#285](https://github.com/RichardHightower/reliable-agentic-lab/issues/285). Charts: [#297](https://github.com/RichardHightower/reliable-agentic-lab/issues/297).
 
+For why the two ports differ, which queue is better, and a person-by-person
+walk of Deep Agents, see [[Sol-3-Two-Shops]].
+
 ## Why this work existed
 
 The 2026-09-02 review said sol3 fact-checks a paper it never lets itself
 write. The 2026-09-03 outline-first design is the shape that replaced that.
+
 [#282](https://github.com/RichardHightower/reliable-agentic-lab/issues/282)
 named the length lift. [#283](https://github.com/RichardHightower/reliable-agentic-lab/pull/283)
 was a first attempt and was superseded. [#284](https://github.com/RichardHightower/reliable-agentic-lab/pull/284)
