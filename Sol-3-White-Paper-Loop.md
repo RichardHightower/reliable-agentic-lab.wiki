@@ -66,7 +66,7 @@ They do the same job. They do not share code.
 | Entry | `loop.py --topic ...` | `loop.py --paper --topic ...` |
 | Saturday leftover | not this folder | `loop.py --question ...` still produces the brief |
 | Outline | outliner writes JSON via schema; Python validates and stamps | planner writes `plan.json`; Python lifts to the outline schema and stamps |
-| Research | per section, corpus first, then live / fixture | bulk `search` then `verify` over the plan questions |
+| Research | per section, corpus first, locate every cabinet finding, then live / fixture | bulk `search`, locate each reply's cabinet sources, then `verify` over the plan questions |
 | Write | per-section writer into `sections/<id>.md` | writer per heading into `sections.json`, then `sections/<id>.md` on close |
 | Section judge / ledger | yes, readers | yes, readers (after each accepted write) |
 | Edit pass | once after first green check; Python diffs new specifics | not copied |
@@ -123,11 +123,15 @@ role              writes  scope
 orchestrator      no      nothing
 outliner          no      nothing   (denied: **)
 outline_judge     no      nothing   (denied: **)
+outline_editor    no      nothing   (denied: **)
+source_librarian  no      nothing   (denied: **)
 researcher        no      nothing
 verifier          no      nothing
+locator           no      nothing
 section_judge     no      nothing   (denied: **)
 ledger            no      nothing   (denied: **)
 diagrammer        no      nothing   (denied: **)
+chartist          no      nothing   (denied: **)
 writer            yes     sections/**
 judge             no      nothing
 ```
@@ -144,11 +148,15 @@ role              writes  scope
 orchestrator      no      nothing
 planner           yes     plan.json
 outline_judge     no      nothing
+outline_editor    no      nothing
+source_librarian  no      nothing
 researcher        no      nothing
 verifier          yes     evidence/**   (denied: paper/**)
+locator           no      nothing
 section_judge     no      nothing
 ledger            no      nothing
 diagrammer        yes     diagrams/*.mmd, diagrams/*.puml   (denied: paper/**, evidence/**)
+chartist          no      nothing
 writer            yes     brief.md, paper/**, work/research/**, sections/**   (denied: evidence/**)
 reviewer          no      nothing
 ```
@@ -183,25 +191,27 @@ The offline fixture outliner used to echo the topic string into sentences
 For one approved section:
 
 1. Build the question list from `key_questions`.
-2. Research. Corpus first. Cap live searches. One gap pass for unanswered
-   questions.
-3. Verify. Corpus-corroborated claims skip the second look. Cap the rest.
+2. Research. Corpus first. Cap live searches.
+3. Locate. Every cabinet finding gets a URL a reader can open, or it leaves
+   the section and is recorded in `knowledge/<id>/unresolved.json`. Then one
+   gap pass for the questions still unanswered.
+4. Verify. Corpus-corroborated claims skip the second look. Cap the rest.
    Contradicted claims never reach the writer.
-4. Assemble named context slots with per-slot character budgets. Cut from
+5. Assemble named context slots with per-slot character budgets. Cut from
    the tail of a slot, never from a higher-priority slot, and log the cut.
    Order: register, outline, ledger, previous, findings, retry.
-5. Writer writes `sections/<id>.md`. That is the only Write.
-6. `section_check`: length vs `word_target`, stub, coverage, cited,
+6. Writer writes `sections/<id>.md`. That is the only Write.
+7. `section_check`: length vs `word_target`, stub, coverage, cited,
    grounded, sourced, figures, style.
-7. `section_judge` (reader) scores depth, objective_met, evidence_matches,
+8. `section_judge` (reader) scores depth, objective_met, evidence_matches,
    no_filler, tradeoff, voice. `passed` wins over score.
-8. `ledger` (reader) returns the entry. Python appends
+9. `ledger` (reader) returns the entry. Python appends
    `paper_ledger.json`.
 
 A finished section (body + findings + ledger entry) is skipped on
 `--resume`. A stub failure drops only that section.
 
-Deep Agents does steps 5–8 after each accepted writer section, using bound
+Deep Agents does steps 6 to 9 after each accepted writer section, using bound
 ledger claims as findings. It does not re-research per section.
 
 ## Checks that are arithmetic
@@ -236,6 +246,24 @@ missing brain is a note, never a crash. The pack is never treated as
 verified.
 
 `python3 corpus.py --demo` asserts 50 claims and a handful of known hits.
+
+The cabinet is a cache of claims, and a claim in it may be true and still have
+no public locator. A cabinet claim needs a URL a reader can open before it may
+appear under `## References`. Both ports run a `locator` turn: a
+cross-reference from title to URL, not research. The librarian's allowlist does
+not apply to it, and it holds neither `corpus_search` nor Context7. A
+cross-reference that could read the cabinet would confirm the cabinet with
+itself. No URL, or no support on the page, drops the claim. The run records it
+in `knowledge/<id>/unresolved.json` (SDK) or `corpus/unresolved.json` (Deep
+Agents). Coverage may then gap-research the question. The one write that
+reaches the brain is `url:` on an existing SourceDocument; `corpus_search`
+stays read only. A run-level cache, `knowledge/located.json` (SDK) or
+`corpus/located.json` (Deep Agents), means one source costs one turn. The brain
+write means the next run pays nothing.
+[#387](https://github.com/RichardHightower/reliable-agentic-lab/issues/387) is
+the ticket.
+[#384](https://github.com/RichardHightower/reliable-agentic-lab/issues/384) is
+the belt at assemble time. It does not replace the locator.
 
 ## What is not done
 
@@ -293,7 +321,7 @@ Confirm the stack is present:
 git merge-base --is-ancestor c34baf7 HEAD && echo "stack is on this checkout"
 ```
 
-### 1. Agent SDK folder — no key
+### 1. Agent SDK folder, no key
 
 ```bash
 cd solutions/sol3_research_agent_sdk
@@ -336,7 +364,7 @@ python3 loop.py --topic "how MCP servers authenticate" --backend fixture --profi
 # stamp approved_by: operator. paper clears 2000. gate pass.
 ```
 
-### 2. Deep Agents folder — no key
+### 2. Deep Agents folder, no key
 
 ```bash
 cd solutions/sol3_research_deep_agents
