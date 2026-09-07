@@ -18,6 +18,12 @@ On `main` as of 2026-09-03, tip `c34baf7`. Plan: [#285](https://github.com/Richa
 For why the two ports differ, which queue is better, and a person-by-person
 walk of Deep Agents, see [[Sol-3-Two-Shops]].
 
+House style the ports must write: [[Sol-3-White-Paper-Style]]. Queue:
+[[Sol-3-White-Paper-Style-Plan]] ([#445](https://github.com/RichardHightower/reliable-agentic-lab/issues/445)).
+STE-adapted technical English, first-use definitions plus an assembled
+glossary, a non-marketing next-step CTA. Tickets cite that page. Do not
+implement from chat.
+
 ## Why this work existed
 
 The 2026-09-02 review said sol3 fact-checks a paper it never lets itself
