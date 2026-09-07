@@ -178,7 +178,9 @@ Agent SDK prompt. They describe **two drivers**, not a driver plus a cast.
 
 ## What is still stretch
 
-These are not blockers. #287 is closed.
+These are not blockers. #287 is closed. The next pass is
+[#414](https://github.com/RichardHightower/reliable-agentic-lab/issues/414):
+[[Sol-2-Implementer-Review]] and [[Sol-2-Workflow-Plan]].
 
 1. **Live T001 traces.** `--doer deep` and `--doer sdk` are wired but were
    not spent in CI. Offline is the seminar path.
@@ -190,6 +192,8 @@ These are not blockers. #287 is closed.
 3. **A visible retry that recovers.** Unit tests cover retry feedback. A
    fixture that fails once, then passes, would show the room the retry
    instruction in a trace.
+4. **Push gate, judge diff, worktree, state.json.** The review names them.
+   The plan is the queue. Do not implement them off a vibe.
 
 Do not add a fourth exit. Same signature twice still means stop.
 
