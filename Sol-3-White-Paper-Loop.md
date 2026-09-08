@@ -24,7 +24,7 @@ STE-adapted technical English, first-use definitions plus an assembled
 glossary, a non-marketing next-step CTA. Tickets cite that page. Do not
 implement from chat.
 
-The docs PR that adds this paragraph closes epics #445 and #480. `checks.py` and `paper_check.py` grade the house-style belt on both ports (`ste_language`, `person`, `marketing`, `glossary_complete`, `glossary_exact`, `cta_language`, `next_step`, `front_matter`), and `source_policy.py` carries the evidence contract (`seed_for_field`, `DENYLIST`, `tier_for`, `counterweighed`, `guideline_cited`, `evidence_requirements_met`). Both SPEC files, both DESIGN_DOC files, the SDK `HOW_TO_RUN.md`, and the Deep Agents `AGENTS.md` cite [[Sol-3-White-Paper-Style]] directly.
+The docs PR that adds this paragraph closes epics #445 and #480. `checks.py` and `paper_check.py` grade the house-style belt on both ports (`ste_language`, `person`, `marketing`, `glossary_complete`, `glossary_exact`, `cta_language`, `next_step`, `front_matter`), `source_policy.py` seeds the field allowlist, bans a host, and tiers a source (`seed_for_field`, `DENYLIST`, `tier_for`), and the check module grades the rest of the evidence contract (`counterweighed`, `guideline_cited`, `evidence_requirements_met`; SDK `checks.py`, Deep Agents `sections.py` and `stages.py`). Both SPEC files, both DESIGN_DOC files, the SDK `HOW_TO_RUN.md`, and the Deep Agents `AGENTS.md` cite [[Sol-3-White-Paper-Style]] directly.
 
 ## Why this work existed
 
