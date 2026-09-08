@@ -16,6 +16,26 @@ This is a review of `main` at `cb88cbc` (3 September #288 already in). It is
 not a rewrite proposal. The eight-step loop stays. The work is to make the
 demo match the slides, or to make the slides match the demo.
 
+## Status, closed
+
+Every gap this review named has a resolution now. [[Sol-2-Workflow-Plan]]
+carries the shipped units (A1 to A9, B1 to B5, C1 to C3). This page stays
+as the record of what the review found on `cb88cbc`. Read each numbered
+gap below as historical, unless a note under it says otherwise.
+
+| Gap | Resolution |
+| --- | --- |
+| 1. The push gate | Closed as already satisfied. The CRM clone tracks the hook at `.claude/hooks/gate.py`. No second gate ships in either port. See #428. |
+| 2. The judge sees the diff | Shipped (A1, #429 #430). The judge prompt carries the changed paths and the plan step ids. `--doer judge-no` is the fixture backend that says no. |
+| 3. Isolated run | Shipped (A4, #431). Every run opens its own git worktree at `<repo>.worktrees/<ticket>`, on branch `implementer/<ticket>`. The clone stays clean. |
+| 4. Durable state and CI exits | Shipped (A5, A6, #432 #433 #434). `.harness/state.json` carries ten fields. `--resume` reads them back. `main` exits 0, 2, or 1. |
+| 5. Test phase is a stub | Shipped (A2, A3, #435 #436). The test-implementer prompt carries the plan's test steps, and the test phase retries inside the budget. |
+| 6. Planner flag | Shipped (A9, #437 #422). `--planner derived\|sdk\|deep`, default `derived`, forced to `derived` for `--doer none` and `reference`. |
+| 7. Deep Agents fence, on paper vs on the probe | Shipped (B4, B5, #438 #439). The DA SPEC names the fence at SDK depth, and a real-type probe checks the fake against `deepagents` when it is installed. |
+| 8. Bash | Shipped (B3, #440). DA `roleplan.py` carries the same override merge SDK does. No implementer role holds `Bash`. |
+
+`receipt.check`'s branch count in section 1 was itself wrong: six failure
+returns plus the green path, not four. B1 (#427) covers all seven.
 
 
 ## What #287 / #288 already made true

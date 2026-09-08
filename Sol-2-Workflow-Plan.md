@@ -6,6 +6,29 @@ Review: [[Sol-2-Implementer-Review]]. Lab: [[Lab-2-Ticket-Implementer]].
 
 This filing does not implement the loop. One PR per child when a story is scheduled.
 
+## Status, closed
+
+Every story below shipped, was withdrawn, or was reinstated with a new id.
+[[Sol-2-Implementer-Review]] carries the gap-by-gap resolution. The queue
+that actually ran, from the plan review pack, was A1 to A9 (Lane A, one
+file set per port, strictly serial), B1 to B5 minus B2 (Lane B, parallel),
+and C1 to C3 (Lane C, after both lanes merged):
+
+| Story here | What shipped | Ticket |
+| --- | --- | --- |
+| 1/9, push gate | Withdrawn. The CRM clone's own hook already satisfies it. No `B2` code shipped. | #428, closed |
+| 2/9, judge sees the diff | A1 | #429, #430 |
+| 3/9, isolated worktree | A4 | #431 |
+| 4/9, state.json + resume + exits | A5, A6 | #432, #433, #434 |
+| 5/9, test-phase retry | A2, A3 | #435, #436 |
+| 6/9, planner flag | A9, last in Lane A on purpose | #437, #422 |
+| 7/9, DA SPEC + fence probe | B4, B5 | #438, #439 |
+| 8/9, no Bash on a live backend | B3, and `CliBackend` dropped outright (A8) | #440, #441 |
+| 9/9, docs, traces, parity | C1 (this page), C2, C3 | #442, #443, #444 |
+
+`B1`, the `receipt.check` branch tests, ran in Lane B ahead of the push-gate
+decision, since the tests stand on their own regardless of how #428 closed.
+
 # sol2: make the implementer loop match the Module 2 slides
 
 Parent ticket: [#414](https://github.com/RichardHightower/reliable-agentic-lab/issues/414).
@@ -89,7 +112,7 @@ Publish the review page
 
 ---
 
-## Story 0/9 — publish Sol-2-Implementer-Review on the wiki
+## Story 0/9: publish Sol-2-Implementer-Review on the wiki
 
 Kind: ops. The retrieve-and-execute handle for every later story.
 
@@ -104,7 +127,7 @@ Done when those two wiki URLs render the pages, not Home.
 
 ---
 
-## Story 1/9 — receipt.check tests in both ports, then wire or strike the push gate
+## Story 1/9: receipt.check tests in both ports, then wire or strike the push gate
 
 Kind: feature.
 
@@ -145,7 +168,7 @@ false, *or* the FEATURE-MAP row no longer claims a hook.
 
 ---
 
-## Story 2/9 — the judge sees the diff, and offline can say not done
+## Story 2/9: the judge sees the diff, and offline can say not done
 
 Kind: feature.
 
@@ -177,7 +200,7 @@ after a green rubric yields `gate == escalate`.
 
 ---
 
-## Story 3/9 — run the loop in an isolated git worktree
+## Story 3/9: run the loop in an isolated git worktree
 
 Kind: feature.
 
@@ -204,7 +227,7 @@ change files outside the worktree path; the original `repo` has no
 
 ---
 
-## Story 4/9 — durable state, resume, and CI exit codes
+## Story 4/9: durable state, resume, and CI exit codes
 
 Kind: feature.
 
@@ -244,7 +267,7 @@ red-gate escalate; returns 0 on `--doer reference` happy path; a truncated
 
 ---
 
-## Story 5/9 — the test implementer reads the plan and may retry
+## Story 5/9: the test implementer reads the plan and may retry
 
 Kind: feature.
 
@@ -272,7 +295,7 @@ when budget ≥ 2.
 
 ---
 
-## Story 6/9 — planner-as-subagent behind a flag, schema unchanged
+## Story 6/9: planner-as-subagent behind a flag, schema unchanged
 
 Kind: feature.
 
@@ -295,7 +318,7 @@ backend; a planner payload with `kind` instead of `role` does not become
 
 ---
 
-## Story 7/9 — Deep Agents SPEC and live fence probe, copied not imported
+## Story 7/9: Deep Agents SPEC and live fence probe, copied not imported
 
 Kind: feature.
 
@@ -320,7 +343,7 @@ would receive and asserts: general-purpose disabled, `write_file` /
 `execute` excluded on the parent, judge tools `== [read_file]`, last
 permission deny. If Deep Agents is installed, run against the real types;
 if not, skip the real-type assertion and keep the fake. A skip is not a
-pass on CI for the fake path — the fake path already exists.
+pass on CI for the fake path. The fake path already exists.
 
 Tests that must fail if reverted: enabling the general-purpose subagent
 in `build_agent` fails a test; judge tools growing a write tool fails a
@@ -328,7 +351,7 @@ test.
 
 ---
 
-## Story 8/9 — no live backend holds Bash
+## Story 8/9: no live backend holds Bash
 
 Kind: feature.
 
@@ -354,7 +377,7 @@ this folder either fails or the command line it would run has no Bash.
 
 ---
 
-## Story 9/9 — docs, traces, and parity tests
+## Story 9/9: docs, traces, and parity tests
 
 Kind: ops. Last. Depends on 1–8 being decided, even if some children chose
 "strike the slide" instead of "wire it."
