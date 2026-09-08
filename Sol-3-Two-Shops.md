@@ -6,6 +6,7 @@ port differ, which queue is better, whether both use the second brain, and
 a person-by-person walk of Deep Agents.
 
 The loop spec and how to run it still live on [[Sol-3-White-Paper-Loop]].
+House style for the prose lives on [[Sol-3-White-Paper-Style]].
 Scout-before-outline on a cache miss is [#367](https://github.com/RichardHightower/reliable-agentic-lab/issues/367).
 Resume granularity is [#360](https://github.com/RichardHightower/reliable-agentic-lab/issues/360).
 
